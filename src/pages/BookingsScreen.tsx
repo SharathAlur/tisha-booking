@@ -301,6 +301,7 @@ const BookingsScreen: React.FC = () => {
             whiteSpace: 'nowrap',  // Keeps label intact
             overflow: 'hidden',
             textOverflow: 'ellipsis',
+            padding: 0
           },
           // Mobile-specific: tighter spacing
           '@media (max-width: 600px)': {

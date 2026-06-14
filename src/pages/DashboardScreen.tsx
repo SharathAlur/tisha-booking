@@ -213,8 +213,8 @@ const DashboardScreen: React.FC = () => {
             </Typography>
             <Divider sx={{ mb: 2 }} />
 
-            <Box sx={{ overflowX: 'auto' }}>
-              <Box sx={{ display: 'flex', gap: 1, minWidth: 'max-content' }}>
+            <Box >
+              <Box sx={{ display: 'grid', gap: 1, minWidth: 'max-content', gridTemplateColumns: "repeat(auto-fit, minmax(min(100%/2, max(64px, 100%/4)), 1fr))" }}>
                 {monthlyBreakdown.map((month) => (
                   <Paper
                     key={month.name}
@@ -222,8 +222,8 @@ const DashboardScreen: React.FC = () => {
                       p: 2,
                       minWidth: 80,
                       textAlign: 'center',
-                      bgcolor: month.totalBookings > 0 ? 'primary.light' : 'grey.100',
-                      color: month.totalBookings > 0 ? 'primary.contrastText' : 'text.secondary',
+                      bgcolor: 'primary.light',
+                      color: 'primary.contrastText',
                     }}
                   >
                     <Typography variant="body2" fontWeight={600}>

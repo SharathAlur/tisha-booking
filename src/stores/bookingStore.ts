@@ -215,13 +215,14 @@ export const useBookingStore = create<BookingStore>((set, get) => ({
 
     const confirmed = filteredBookings.filter((b) => b.status === 'confirmed');
     const cancelled = filteredBookings.filter((b) => b.status === 'cancelled');
+    const totalExpenses = 0; // (confirmed.length || 0) * 10000;
 
     return {
       totalBookings: filteredBookings.length,
       confirmedBookings: confirmed.length,
       cancelledBookings: cancelled.length,
-      totalRevenue: confirmed.reduce((sum, b) => sum + (b.totalAmount || 0), 0),
-      advanceCollected: confirmed.reduce((sum, b) => sum + (b.advancePaid ? (b.advanceAmount || 0) : 0), 0),
+      advanceCollected: confirmed.reduce((sum, b) => sum + (Number.parseInt(b.advanceAmount?.toString() || "0")), 0),
+      totalRevenue: confirmed.reduce((sum, b) => sum + (Number.parseInt(b.totalAmount.toString()) || 0), 0) - totalExpenses,
     };
   },
 }));
