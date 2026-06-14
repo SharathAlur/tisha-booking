@@ -151,8 +151,6 @@ const HomeScreen: React.FC = () => {
                             cursor: day.isPast ? 'not-allowed' : 'pointer',
                             bgcolor: day.isBooked
                               ? 'error.main'
-                              : day.isToday
-                              ? 'primary.main'
                               : day.isPast
                               ? 'grey.100'
                               : 'success.light',
@@ -161,12 +159,15 @@ const HomeScreen: React.FC = () => {
                               : day.isPast
                               ? 'grey.500'
                               : 'success.contrastText',
+                            outline: day.isToday ? '2px solid #000080' : '',
+                            outlineOffset: '1px',
                             '&:hover': {
                               bgcolor: day.isBooked
                                 ? 'error.main'
                                 : day.isPast
                                 ? 'grey.100'
-                                : 'success.main',
+                                : 'success.main'
+                             
                             },
                             transition: 'background-color 0.2s',
                           }}
